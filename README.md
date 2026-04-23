@@ -1,40 +1,25 @@
 # space-invaders-tui
+Hold the line. Hold your breath.
 
-Terminal **Space Invaders** — clean-room tribute to Taito's 1978 arcade
-classic, built with [Textual](https://textual.textualize.io/).
+![Hero](screenshots/hero.svg)
+![Gameplay](screenshots/gameplay.svg)
 
-Features:
+## About
+Eleven columns. Five rows. They speed up as you kill them. Destructible shields, UFO bonus runs, wave progression, high scores. Clean-room terminal Space Invaders — the original arcade anxiety loop, rendered in pure ASCII. The aliens never stop. You do, eventually.
 
-- Authentic 11×5 invader fleet with column-by-column step march
-- **The iconic speed-up-as-you-kill quirk** — fewer invaders ≈ faster
-  march, minimum 3-tick period at 1 invader
-- Edge-aware direction flip + descend
-- 4 destructible shield bunkers (per-cell ASCII erosion)
-- Periodic UFO mystery ship for bonus points (50 / 100 / 150 / 300)
-- One-bullet-on-screen player fire (classic arcade rule)
-- Bullet-bullet collision (shoot invader fire out of the air)
-- 3 lives + bonus at 1000 + respawn lockout
-- Wave progression — cleared fleet respawns lower, bullets faster
-- Score / lives / wave counter / persistent high score
-- Synth sounds (off by default, toggle with `s`)
-- Pause + help + game-over modal screens
-- QA harness with 29 scenarios via Textual `Pilot`
+## Screenshots
+![Hero](screenshots/hero.svg)
+![Gameplay](screenshots/gameplay.svg)
 
-See `DECISIONS.md` for design rationale and the clean-room licensing stance.
-
-## Run
-
+## Install & Run
 ```bash
-make all      # create venv, install
-make run      # launch the game
-make test     # run the full QA suite
-make perf     # benchmark baseline
+git clone https://github.com/akakabrian/space-invaders-tui
+cd space-invaders-tui
+make
+make run
 ```
 
-Or directly: `python space_invaders.py`.
-
 ## Controls
-
 | key | action |
 |---|---|
 | ← → or h / l | move cannon |
@@ -45,8 +30,16 @@ Or directly: `python space_invaders.py`.
 | ? | help |
 | q | quit |
 
-## License
+## Testing
+```bash
+make test       # QA harness
+make playtest   # scripted critical-path run
+make perf       # performance baseline
+```
 
-MIT for our code (see `LICENSE` — coming soon) — clean-room
-reimplementation. "Space Invaders" remains the property of Taito
-Corporation / Square Enix. See `NOTICE`.
+## License
+MIT
+
+## Built with
+- [Textual](https://textual.textualize.io/) — the TUI framework
+- [tui-game-build](https://github.com/akakabrian/tui-foundry) — shared build process
