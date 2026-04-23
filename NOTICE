@@ -1,0 +1,17 @@
+space-invaders-tui
+==================
+
+This project is a clean-room terminal reimplementation of the arcade
+classic "Space Invaders", originally designed by Tomohiro Nishikado
+and published by Taito Corporation in 1978.
+
+No code, art, sound, or data was copied from the original game or any
+subsequent Taito-authored port. The implementation was reconstructed
+from publicly available design documentation, arcade service manuals,
+and third-party technical write-ups.
+
+All original code in this repository is Copyright (c) 2026 Brian Akaka
+and contributors, released under the MIT License (see LICENSE).
+
+"Space Invaders" and all associated trademarks remain property of
+Taito Corporation / Square Enix.
