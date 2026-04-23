@@ -53,8 +53,7 @@ async def bench_render_line() -> None:
 
         def paint_all_rows() -> None:
             # Clear the matrix cache so each paint is a real cost.
-            if hasattr(bv, "_matrix_cache"):
-                bv._matrix_cache = None
+            bv._matrix_cache = None
             for y in range(h):
                 bv.render_line(y)
 

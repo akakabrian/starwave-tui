@@ -59,24 +59,23 @@ class HelpScreen(ModalScreen[None]):
 
 
 class PauseScreen(ModalScreen[None]):
-    """Pause — dismiss on any key."""
+    """Pause overlay. Dismissal is driven by the App's ``action_pause``
+    (bound to ``p`` / ``escape``) — NOT by modal-local bindings.
 
-    BINDINGS = [
-        Binding("p", "dismiss", "resume"),
-        Binding("escape", "dismiss", "resume"),
-        Binding("space", "dismiss", "resume"),
-    ]
+    Why: priority=True app bindings (``space``, arrows) cannot be
+    overridden by a modal, and app bindings that happen to match modal
+    bindings fire *twice* (modal dismiss → _resume_pause callback →
+    then app action_pause re-enters and re-pauses). Funnelling all
+    pause toggling through App.action_pause keeps the state machine
+    linear."""
 
     def compose(self) -> ComposeResult:
         with Vertical(id="pause-body"):
             yield Static(
                 "[bold rgb(240,200,100)]— PAUSED —[/]\n\n"
-                "[dim]any key to resume[/]",
+                "[dim]press p or escape to resume[/]",
                 id="pause-content",
             )
-
-    def on_key(self, event) -> None:
-        self.dismiss(None)
 
 
 class GameOverScreen(ModalScreen[str]):

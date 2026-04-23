@@ -42,6 +42,17 @@ class FieldView(Widget):
     centre the field inside the widget and pad with the widget bg.
     """
 
+    # Cache of the last-built field matrix, keyed by a tuple of
+    # state-capturing ints/bools. `None` until the first paint. The
+    # key tuple must match the construction in `render_line()`.
+    _matrix_cache: (
+        tuple[
+            tuple[int, int, int, bool, int, bool, int, int],
+            list[list[tuple[str, Style]]],
+        ]
+        | None
+    )
+
     def __init__(self, engine: Engine) -> None:
         super().__init__()
         self.engine = engine
@@ -50,6 +61,7 @@ class FieldView(Widget):
         # Pre-built row of spaces for blank segments (perf micro-opt —
         # saves building a new `" " * N` string per row per repaint).
         self._blank_cache: dict[int, str] = {}
+        self._matrix_cache = None
 
     # --- sizing ---------------------------------------------------------
 
@@ -167,7 +179,7 @@ class FieldView(Widget):
         # Cache the full matrix across render_line calls within one
         # paint — every row of one frame uses it. We key by the current
         # frame counter + a screen-size tuple so changes invalidate.
-        cache = getattr(self, "_matrix_cache", None)
+        cache = self._matrix_cache
         key = (self._frame, self.engine.tick_count, self.engine.cannon_x,
                bool(self.engine.player_bullet),
                len(self.engine.invader_bullets),
@@ -275,8 +287,9 @@ class InvadersApp(App):
         Binding("n", "new_game", "New"),
         Binding("s", "toggle_sound", "Sound"),
         Binding("question_mark", "help", "Help"),
-        Binding("p", "pause", "Pause"),
-        Binding("escape", "pause", "Pause", show=False),
+        # Priority so the PauseScreen modal doesn't swallow them.
+        Binding("p", "pause", "Pause", priority=True),
+        Binding("escape", "pause", "Pause", show=False, priority=True),
         # Movement / fire — priority so side-panel / scrollable widgets
         # don't eat them.
         Binding("left",  "move(-1)", "←", show=False, priority=True),
@@ -370,7 +383,15 @@ class InvadersApp(App):
             self.status_panel.refresh_panel()
             self.push_screen(PauseScreen(), lambda _r: self._resume_pause())
         else:
-            self._resume_pause()
+            # Paused → dismiss the PauseScreen; its push_screen callback
+            # (`_resume_pause`) flips the engine back and refreshes UI.
+            # Use `dismiss()` (not `pop_screen`) so the callback fires.
+            if isinstance(self.screen, PauseScreen):
+                self.screen.dismiss(None)
+            else:
+                # Defensive: engine claims paused but PauseScreen is
+                # gone (shouldn't happen). Resume directly.
+                self._resume_pause()
 
     def _resume_pause(self) -> None:
         if self.engine.paused:
