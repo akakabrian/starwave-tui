@@ -1,4 +1,7 @@
 # starwave-tui
+
+> Inspired by Space Invaders (1978, Taito). Trademarks belong to their respective owners. Unaffiliated fan project.
+
 Hold the line. Hold your breath.
 
 ![Hero](screenshots/hero.svg)
