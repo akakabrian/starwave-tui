@@ -1,4 +1,4 @@
-/* space-invaders-tui — near-black space background, cyan chrome. */
+/* starwave-tui — near-black space background, cyan chrome. */
 
 Screen {
     background: #07070d;

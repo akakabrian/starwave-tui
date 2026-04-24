@@ -1,4 +1,4 @@
-"""Textual app for space-invaders-tui.
+"""Textual app for starwave-tui.
 
 Layout: FieldView takes most of the screen; a right-rail StatusPanel
 shows score / high score / lives / wave / alive-invader count; flash

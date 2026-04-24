@@ -1,4 +1,4 @@
-"""Optional synth sounds for space-invaders-tui — short blips on fire /
+"""Optional synth sounds for starwave-tui — short blips on fire /
 invader-kill / ufo / explosion / wave-clear.
 
 Same pattern as 2048-tui: stdlib ``wave`` synth, fire-and-forget
@@ -27,7 +27,7 @@ for _cmd in ("paplay", "aplay", "afplay"):
 
 def _runtime_dir() -> Path:
     base = os.environ.get("XDG_RUNTIME_DIR") or os.environ.get("TMPDIR") or "/tmp"
-    d = Path(base) / "space-invaders-tui-sounds"
+    d = Path(base) / "starwave-tui-sounds"
     d.mkdir(parents=True, exist_ok=True)
     return d
 

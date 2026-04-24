@@ -1,5 +1,5 @@
 [project]
-name = "space-invaders-tui"
+name = "starwave-tui"
 version = "0.1.0"
 description = "Terminal Space Invaders with Textual — clean-room tribute to Taito's 1978 classic"
 requires-python = ">=3.10"
@@ -12,7 +12,7 @@ requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["space_invaders_tui"]
+packages = ["starwave_tui"]
 
 [tool.setuptools.package-data]
-space_invaders_tui = ["tui.tcss"]
+starwave_tui = ["tui.tcss"]

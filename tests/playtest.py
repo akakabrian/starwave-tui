@@ -26,8 +26,8 @@ from pathlib import Path
 # Redirect persistence to a temp dir — don't clobber real state.
 os.environ["XDG_DATA_HOME"] = tempfile.mkdtemp(prefix="space-invaders-playtest-")
 
-from space_invaders_tui.app import InvadersApp  # noqa: E402
-from space_invaders_tui.engine import INV_COLS, INV_ROWS  # noqa: E402
+from starwave_tui.app import InvadersApp  # noqa: E402
+from starwave_tui.engine import INV_COLS, INV_ROWS  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "out"
 OUT.mkdir(exist_ok=True)
@@ -96,7 +96,7 @@ async def play(app: InvadersApp, pilot) -> None:
     # --- resume + quit clean ------------------------------------------
     # Pause modal is on the stack; pressing `p` again (priority app
     # binding) dismisses the modal and flips engine.paused back.
-    from space_invaders_tui.screens import PauseScreen
+    from starwave_tui.screens import PauseScreen
     assert isinstance(app.screen, PauseScreen), \
         f"expected PauseScreen, got {type(app.screen).__name__}"
     await pilot.press("p")

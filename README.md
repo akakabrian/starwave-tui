@@ -1,4 +1,4 @@
-# space-invaders-tui
+# starwave-tui
 Hold the line. Hold your breath.
 
 ![Hero](screenshots/hero.svg)
@@ -13,8 +13,8 @@ Eleven columns. Five rows. They speed up as you kill them. Destructible shields,
 
 ## Install & Run
 ```bash
-git clone https://github.com/akakabrian/space-invaders-tui
-cd space-invaders-tui
+git clone https://github.com/akakabrian/starwave-tui
+cd starwave-tui
 make
 make run
 ```

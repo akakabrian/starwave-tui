@@ -1,4 +1,4 @@
-"""Perf benchmarks for space-invaders-tui.
+"""Perf benchmarks for starwave-tui.
 
 Baseline hot paths:
   * engine.tick() on a fresh wave
@@ -15,8 +15,8 @@ import time
 
 os.environ["XDG_DATA_HOME"] = tempfile.mkdtemp(prefix="si-perf-")
 
-from space_invaders_tui.app import InvadersApp  # noqa: E402
-from space_invaders_tui.engine import Engine  # noqa: E402
+from starwave_tui.app import InvadersApp  # noqa: E402
+from starwave_tui.engine import Engine  # noqa: E402
 
 
 def _time_it(fn, iters: int) -> tuple[float, float]:
@@ -63,7 +63,7 @@ async def bench_render_line() -> None:
 
 
 def main() -> None:
-    print("space-invaders-tui perf baseline")
+    print("starwave-tui perf baseline")
     print("-" * 40)
     bench_engine_tick()
     bench_snapshot()

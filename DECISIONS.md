@@ -1,4 +1,4 @@
-# space-invaders-tui — Design Decisions
+# starwave-tui — Design Decisions
 
 Clean-room terminal port of Taito's 1978 arcade classic **Space Invaders**
 (Tomohiro Nishikado). Records the judgment calls made during construction
@@ -159,7 +159,7 @@ Both paths show the same GAME OVER modal; reaching-the-floor adds
 
 ## 11. Persistence
 
-Stored in `$XDG_DATA_HOME/space-invaders-tui/state.json`:
+Stored in `$XDG_DATA_HOME/starwave-tui/state.json`:
 
     {
       "high_score": 23450,
@@ -174,7 +174,7 @@ sessions; a crashed tab just restarts.
 ## 12. Stage-7 phases implemented vs skipped
 
 Following the `tui-game-build` skill's phased polish. For
-space-invaders-tui we landed:
+starwave-tui we landed:
 
 * **Phase A (UI beauty)** — per-row invader sprite variants with 2-frame
   march animation (`{ }` / `[ ]`), distinct colors per row type, green
@@ -218,6 +218,6 @@ modal has explicit `n` = new game, `q` = quit.
 
 ## 14. Reference layout match
 
-Package name `space_invaders_tui`. Files modeled on karateka-tui's
+Package name `starwave_tui`. Files modeled on karateka-tui's
 tick-driven engine + 2048-tui's app / tiles / screens / sounds split.
 Tests: `qa.py` with Pilot scenarios, `perf.py` with bench targets.

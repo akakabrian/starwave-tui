@@ -1,4 +1,4 @@
-"""RL exposure hooks for space-invaders-tui.
+"""RL exposure hooks for starwave-tui.
 
 State vector (compact, float32):
     [0..5]    cannon_x/W, bullet_present, bullet_x/W, bullet_y/H,

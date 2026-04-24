@@ -22,8 +22,8 @@ from typing import Awaitable, Callable
 import tempfile as _tempfile
 os.environ["XDG_DATA_HOME"] = _tempfile.mkdtemp(prefix="space-invaders-qa-")
 
-from space_invaders_tui.app import InvadersApp  # noqa: E402
-from space_invaders_tui.engine import (  # noqa: E402
+from starwave_tui.app import InvadersApp  # noqa: E402
+from starwave_tui.engine import (  # noqa: E402
     CANNON_Y,
     FIELD_H,
     FIELD_W,
@@ -35,7 +35,7 @@ from space_invaders_tui.engine import (  # noqa: E402
     Engine,
     Invader,
 )
-from space_invaders_tui import state as state_mod  # noqa: E402
+from starwave_tui import state as state_mod  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "out"
 OUT.mkdir(exist_ok=True)
@@ -340,7 +340,7 @@ async def s_ufo_appears_and_can_be_shot(app, pilot):
     e.tick()
     assert e.ufo is not None, "UFO didn't spawn after timer expired"
     # Drop player bullet at the UFO's x, a few rows below the UFO row.
-    from space_invaders_tui.engine import UFO_Y as _UFO_Y
+    from starwave_tui.engine import UFO_Y as _UFO_Y
     e.player_bullet = Bullet(x=e.ufo.x, y=_UFO_Y + 4, dy=-1)
     ufo_points = e.ufo.points
     score_before = e.score
@@ -382,7 +382,7 @@ async def s_pause_halts_sim(app, pilot):
 
 async def s_help_screen_opens(app, pilot):
     """`?` pushes the HelpScreen; escape dismisses."""
-    from space_invaders_tui.screens import HelpScreen
+    from starwave_tui.screens import HelpScreen
     await pilot.press("question_mark")
     await pilot.pause()
     assert isinstance(app.screen, HelpScreen), \
@@ -395,7 +395,7 @@ async def s_help_screen_opens(app, pilot):
 async def s_gameover_screen_appears(app, pilot):
     """Forcing game-over should push a GameOverScreen via the sim tick
     callback."""
-    from space_invaders_tui.screens import GameOverScreen
+    from starwave_tui.screens import GameOverScreen
     # Crash an invader into the floor and run one sim tick.
     app.engine.invaders[0].y = FLOOR_Y
     app.engine.invaders[0].alive = True
@@ -477,7 +477,7 @@ async def s_bonus_life_awarded(app, pilot):
 
 async def s_sound_toggle_roundtrip(app, pilot):
     """Sound toggle flips enabled and persists state."""
-    from space_invaders_tui.sounds import Sounds
+    from starwave_tui.sounds import Sounds
     s = Sounds(enabled=False)
     assert not s.enabled
     calls: list[str] = []

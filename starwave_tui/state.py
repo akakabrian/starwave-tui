@@ -1,6 +1,6 @@
 """Persistence — high score + sound toggle.
 
-Stored in `$XDG_DATA_HOME/space-invaders-tui/state.json`.
+Stored in `$XDG_DATA_HOME/starwave-tui/state.json`.
 Schema:
 
     {
@@ -19,8 +19,8 @@ from typing import Any
 def _data_dir() -> Path:
     base = os.environ.get("XDG_DATA_HOME")
     if base:
-        return Path(base) / "space-invaders-tui"
-    return Path.home() / ".local" / "share" / "space-invaders-tui"
+        return Path(base) / "starwave-tui"
+    return Path.home() / ".local" / "share" / "starwave-tui"
 
 
 STATE_PATH = _data_dir() / "state.json"

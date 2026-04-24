@@ -3,11 +3,11 @@ from __future__ import annotations
 
 import argparse
 
-from space_invaders_tui.app import run
+from starwave_tui.app import run
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(prog="space-invaders-tui")
+    p = argparse.ArgumentParser(prog="starwave-tui")
     p.parse_args()
     run()
 

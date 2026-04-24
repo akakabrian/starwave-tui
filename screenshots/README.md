@@ -1,4 +1,4 @@
-# space-invaders-tui screenshots
+# starwave-tui screenshots
 
 ![hero](hero.svg)
 
