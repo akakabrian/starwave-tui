@@ -1,0 +1,107 @@
+/* starwave-tui — near-black space background, cyan chrome. */
+
+Screen {
+    background: #07070d;
+    color: #e0e0e8;
+}
+
+#body {
+    height: 1fr;
+}
+
+#field-col {
+    width: 3fr;
+    height: 1fr;
+}
+
+#side {
+    width: 1fr;
+    min-width: 22;
+    height: 1fr;
+}
+
+FieldView {
+    height: 1fr;
+    border: round #3a4a70;
+    border-title-color: #7ac8ff;
+    border-title-style: bold;
+    background: #05050a;
+}
+
+StatusPanel {
+    height: 1fr;
+    border: round #3a4a70;
+    border-title-color: #7ac8ff;
+    border-title-style: bold;
+    padding: 0 1;
+    background: #0a0a14;
+}
+
+#flash-bar {
+    height: 1;
+    padding: 0 1;
+    background: #12121a;
+    color: #7ac8ff;
+}
+
+Header {
+    background: #12121a;
+    color: #7ac8ff;
+    text-style: bold;
+}
+
+Footer {
+    background: #12121a;
+    color: #5a90c0;
+}
+
+Footer > .footer--key {
+    background: #1c2540;
+    color: #7ac8ff;
+    text-style: bold;
+}
+
+HelpScreen {
+    align: center middle;
+}
+
+#help-body {
+    width: 58;
+    height: auto;
+    padding: 1 3;
+    border: round #7ac8ff;
+    background: #0a0a14;
+}
+
+PauseScreen {
+    align: center middle;
+}
+
+#pause-body {
+    width: 32;
+    height: auto;
+    padding: 1 3;
+    border: round #7ac8ff;
+    background: #0a0a14;
+}
+
+#pause-content {
+    content-align: center middle;
+    height: auto;
+}
+
+GameOverScreen {
+    align: center middle;
+}
+
+#gameover-body {
+    width: 48;
+    height: auto;
+    padding: 1 3;
+    border: round #e05a5a;
+    background: #14080c;
+}
+
+#gameover-content {
+    height: auto;
+}
